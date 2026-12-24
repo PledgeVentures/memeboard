@@ -154,7 +154,7 @@
     background: #9a3412;
   }
 
-  .bpm-pill {
+  .-pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -499,7 +499,7 @@
     <p>You can test any local MP3 right now using the <strong>LOAD MP3</strong> button above. When you host this HTML file on your server, edit <code>GAME_AUDIO_CONFIG</code> at the very top of the <code>&lt;script&gt;</code> tag:</p>
     <div class="code-box">const GAME_AUDIO_CONFIG = {
   CUSTOM_TRACK_URL: './main-punk-track.mp3',
-  CUSTOM_TRACK_BPM: 100, // Match your MP3 BPM
+  CUSTOM_TRACK_BPM: 200, // Match your MP3 BPM
   LOOP_CUSTOM_TRACK: true,
   DEFAULT_VOLUME: 0.78
 };</div>
@@ -519,7 +519,7 @@
 // ============================================================================
 const GAME_AUDIO_CONFIG = {
   CUSTOM_TRACK_URL: './main-punk-track.mp3',
-  CUSTOM_TRACK_BPM: 100,
+  CUSTOM_TRACK_BPM: 200,
   LOOP_CUSTOM_TRACK: true,
   DEFAULT_VOLUME: 0.78
 };
@@ -651,7 +651,7 @@ class PunkAudioEngine {
     this.ctx = null;
     this.masterGain = null;
     this.muted = false;
-    this.bpm = GAME_AUDIO_CONFIG.CUSTOM_TRACK_BPM || 100;
+    this.bpm = GAME_AUDIO_CONFIG.CUSTOM_TRACK_BPM || 200;
     this.isPlaying = false;
     this.mode = GAME_AUDIO_CONFIG.CUSTOM_TRACK_URL ? 'mp3' : 'synth';
     this.mp3Audio = null;
@@ -699,7 +699,7 @@ class PunkAudioEngine {
   }
 
   setBpm(newBpm) {
-    const clamped = Math.max(70, Math.min(220, Number(newBpm) || 100));
+    const clamped = Math.max(70, Math.min(220, Number(newBpm) || 200));
     this.bpm = clamped;
     return clamped;
   }
@@ -796,7 +796,7 @@ class PunkAudioEngine {
   }
 
   getBeatState() {
-    const doubleBpm = this.bpm * 2; // 100 BPM = 200 BPM double-tempo punk pulse
+    const doubleBpm = this.bpm * 2; // 200 BPM = 200 BPM double-tempo punk pulse
     const beatDur = 60 / this.bpm;
     const doubleDur = 60 / doubleBpm;
     let t = game.time;
